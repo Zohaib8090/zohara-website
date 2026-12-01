@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the website&rsquo;s pages (index, settings, store, games, link, agent, desktop, welcome) from the text below, so the header, footer and
+"""Writes the website&rsquo;s pages (index, settings, store, games, link, agent, welcome, development) from the text below, so the header, footer and
 rail are identical everywhere. The result is plain static HTML that is committed: hosting needs no build step, and this script
 only has to be run again when the text changes:  python3 tools/make_pages.py
 """
@@ -8,12 +8,12 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://zohara-website.onrender.com"
 ISO_URL = "https://objectstorage.ap-mumbai-1.oraclecloud.com/n/bm27e3oxmp04/b/zohara-os/o/zohara-os-2026.10.10-x86_64.iso"
-V = "20261201c"  # bump when style.css or site.js change, so browsers fetch the new files
+V = "20261201d"  # bump when style.css or site.js change, so browsers fetch the new files
 ISO_SHA = "9a4602141595fe8d1c2dc31ac0b0632ee1f6202a9db07e8943dab4fbce39518e"
 
 NAV = [("index.html", "Home"), ("settings.html", "Settings"), ("store.html", "Store"), ("games.html", "Games"),
-       ("link.html", "Link"), ("agent.html", "Agent"), ("desktop.html", "Desktop"),
-       ("welcome.html", "Welcome")]
+       ("link.html", "Link"), ("agent.html", "Agent"),
+       ("welcome.html", "Welcome"), ("development.html", "In development")]
 
 
 def e(s):
@@ -84,7 +84,7 @@ FOOT = """  <footer class="site-footer">
       <div class="cols">
         <div>
           <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
-          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project: Zohara Desktop is AGPL-3.0-or-later, the other Zohara programs use GPL-3.0-or-later and/or MIT-style licences, and this website is MIT. Third-party software keeps its own licences.</p>
+          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project (GPL-3.0-or-later, MIT-style or AGPL-3.0-or-later): each repository says which. This website is MIT. Third-party software keeps its own licences.</p>
         </div>
         <div>
           <p class="fh" role="heading" aria-level="2">Pages</p>
@@ -94,8 +94,8 @@ FOOT = """  <footer class="site-footer">
             <li><a href="games.html">Games</a></li>
             <li><a href="link.html">Zohara Link</a></li>
             <li><a href="agent.html">Zohara Agent</a></li>
-            <li><a href="desktop.html">Zohara Desktop</a></li>
             <li><a href="welcome.html">Welcome and installer</a></li>
+            <li><a href="development.html">In development</a></li>
           </ul>
         </div>
         <div>
@@ -107,7 +107,6 @@ FOOT = """  <footer class="site-footer">
             <li><a href="https://github.com/Zohaib8090/zohara-pipeline">zohara-pipeline</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-link">zohara-link</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-agent">zohara-agent</a></li>
-            <li><a href="https://github.com/Zohaib8090/zohara-desktop">zohara-desktop</a></li>
           </ul>
         </div>
       </div>
@@ -224,7 +223,7 @@ def home():
         frame("assets/img/store.webp", "Zohara Store showing apps to install", "Zohara Store: find and install apps in one place.", "store", 1280, 890) +
         '</div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="store.html">About the Store &rarr;</a></div>'))
     out += sec("games", "Games", "05", "Games", (
-        '        <h2>Windows games, <em>no Steam in the way</em>. <span class="tag test">In testing</span></h2>\n        <p class="lead">Games from Steam, Lutris and Heroic show up on their own. In the newest builds, a Windows game or installer opens with a double-click and runs through Proton-GE or Wine, with its own settings for the graphics chip, Game Mode and the performance overlay.</p>',
+        '        <h2>Windows games, <em>no Steam in the way</em>. <span class="tag new">Stable</span></h2>\n        <p class="lead">Games from Steam, Lutris and Heroic show up on their own. With the stable updates, a Windows game or installer opens with a double-click and runs through Proton-GE or Wine, with its own settings for the graphics chip, Game Mode and the performance overlay.</p>',
         '<div class="grid g3">' +
         card("Double-click and play", "<code>.exe</code>, <code>.bat</code>, <code>.msi</code> and shortcuts open with Proton-GE or Wine. Proton-GE is downloaded when you ask for it and checked against its published checksum.", "01") +
         card("Safety mode", "A program you have not added as a game runs in a protected space that sees an empty home folder, not your files, passwords or browser.", "02") +
@@ -244,9 +243,6 @@ def home():
         card("Permissions", "In Auto and Manual mode, changes wait for your approval. Every tool call is written to a log on your computer.", "02") +
         card("Not only on the desktop", "A quick popup, a terminal client, and an Android app that is in development.", "03") +
         '</div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="agent.html">About Zohara Agent &rarr;</a></div>'))
-    out += sec("zdesktop", "Our desktop", "08", "Zohara Desktop", (
-        '        <h2>A desktop of <em>our own</em>. <span class="tag test">Experimental</span></h2>\n        <p class="lead">Our own window system, taskbar, start menu and lock screen, written in Rust, where every part can be sized on its own. It is not in any release yet: Zohara OS runs KDE Plasma.</p>',
-        '<div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="desktop.html">About Zohara Desktop &rarr;</a></div>'))
     out += sec("safe", "Safe", "09", "Safe by design", (
         '        <h2>Problems get reported, <em>not hidden</em>.</h2>\n        <p class="lead">Zohara is careful where careful matters: before an update, before a disk is touched, and when something goes wrong.</p>',
         '<div class="grid g3">' +
@@ -356,15 +352,14 @@ def settings():
         frame("assets/img/settings-troubleshoot.webp", "Troubleshoot", "<b>Troubleshoot.</b> Problems found and fixed, with a report you can send.", "troubleshoot") +
         frame("assets/img/settings-gaming.webp", "Gaming", "<b>Gaming.</b> Your games found for you, and Game Mode.", "gaming") +
         '</div>'))
-    out += sec("next", "Next", "06", "In testing now", (
-        '        <h2>Coming <em>next</em>. <span class="tag test">In testing</span></h2>\n        <p class="lead">These are built and being tested in the development channel. They are not in the 1.1 ISO.</p>',
+    out += sec("next", "Since 1.1", "06", "In the stable updates", (
+        '        <h2>Added since <em>the ISO</em>. <span class="tag new">Stable</span></h2>\n        <p class="lead">The 1.1 ISO is older than these. Update once after installing and they are there.</p>',
         '<div class="grid g3">' +
         card("Windows games", "Open Windows programs with a double-click, with Proton-GE or Wine, a Safety mode, and settings for each game.", "01") +
         card("Games from every launcher", "A settings gear for Steam, Lutris and Heroic games: graphics chip, Game Mode, MangoHud, options.", "02") +
         card("Java for Minecraft", "See which Javas are installed, which a Minecraft version needs, and install or switch the system Java.", "03") +
-        card("Zohara Link and game streaming", "Pair a phone, use it as a touchpad and game controller, and stream the screen as live video.", "04") +
-        card("Live graphics view", "Which graphics chip each app is using right now, with load, memory and temperature, without waking a sleeping chip.", "05") +
-        card("Proton-GE updates", "A notice when a newer Proton-GE is out. You press Update; nothing is automatic.", "06") +
+        card("Live graphics view", "Which graphics chip each app is using right now, with load, memory and temperature, without waking a sleeping chip.", "04") +
+        card("Proton-GE updates", "A notice when a newer Proton-GE is out. You press Update; nothing is automatic.", "05") +
         '</div>'))
     out += "  </main>\n" + FOOT
     write("settings.html", out)
@@ -400,16 +395,16 @@ def store():
 
 # ═══════════════════════════════════════════════════ GAMES PAGE ═════════════════════════════════════════════════════
 def games():
-    out = head("Zohara Games: Windows games with no Steam in the way", "Windows programs and games open with a double-click through Proton-GE or Wine, with settings for every game, on Zohara OS. In testing.", "games.html", "assets/img/settings-gaming.webp")
+    out = head("Zohara Games: Windows games with no Steam in the way", "Windows programs and games open with a double-click through Proton-GE or Wine, with settings for every game, on Zohara OS.", "games.html", "assets/img/settings-gaming.webp")
     out += crumb("04", "Games") + '  <main id="main">\n'
     out += """  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
-      <span class="hud rv"><i>01</i>Games <span class="tag test">In testing</span></span>
+      <span class="hud rv"><i>01</i>Games <span class="tag new">Stable</span></span>
       <h1 class="rv">Play Windows games <em>without Steam</em> in the middle.</h1>
       <p class="lead rv">The layers that run Windows games live in the operating system. You turn them on in Settings, then double-click a game. Steam is not needed for that, and a Steam, Lutris or Heroic game still gets the same per-game settings.</p>
-      <p class="note rv"><b>In testing.</b> Everything on this page is built and being tested in the development channel. It is not in the 1.1 ISO, and it has been tried on one laptop (Intel and NVIDIA graphics), not on AMD.</p>
-      """ + frame("assets/img/settings-gaming.webp", "The Gaming page in Settings (Zohara OS 1.1)", "The Gaming page in Zohara OS 1.1. The newer parts below are in the development channel.", "gaming") + "\n    </div></section>\n"
+      <p class="note ok rv"><b>In stable.</b> Everything on this page is in the stable update channel. The 1.1 ISO is older, so update once after installing. It has been tried on a laptop with Intel and NVIDIA graphics, not yet on AMD.</p>
+      """ + frame("assets/img/settings-gaming.webp", "The Gaming page in Settings (Zohara OS 1.1)", "The Gaming page in Zohara OS 1.1. The newer parts below arrive with the stable updates.", "gaming") + "\n    </div></section>\n"
     out += sec("double", "Double-click", "01", "Double-click and play", (
-        '        <h2>Windows programs <em>just open</em>.</h2>\n        <p class="lead">Turn on &ldquo;Open Windows programs with a double-click&rdquo; in Settings (it is on by default in the newest builds). Then <code>.exe</code>, <code>.bat</code>, <code>.msi</code> and Windows shortcuts open from your file manager.</p>',
+        '        <h2>Windows programs <em>just open</em>.</h2>\n        <p class="lead">Turn on &ldquo;Open Windows programs with a double-click&rdquo; in Settings (it is on by default once you have updated). Then <code>.exe</code>, <code>.bat</code>, <code>.msi</code> and Windows shortcuts open from your file manager.</p>',
         '<div class="split">' + ticks([
             "<b>Proton-GE</b> is Valve&rsquo;s Proton plus extra fixes for more games. It is downloaded when you ask (about 565 MB) and checked against the published checksum before it is unpacked.",
             "<b>Plain Wine</b> is the other choice, for programs that do better without Proton.",
@@ -537,34 +532,27 @@ def agent():
     write("agent.html", out)
 
 
-# ══════════════════════════════════════════════════ DESKTOP PAGE ════════════════════════════════════════════════════
-def desktop():
-    out = head("Zohara Desktop: our own desktop, in development", "Zohara Desktop is our own window system, bar, start menu and lock screen in Rust. Experimental, not in any release yet. Open source under the AGPL.", "desktop.html", "assets/img/zohara-desktop.webp")
-    out += crumb("07", "Desktop") + '  <main id="main">\n'
+# ══════════════════════════════════════════════ IN DEVELOPMENT PAGE ═══════════════════════════════════════════════
+def development():
+    out = head("In development: early work from Zohara OS", "Early work from Zohara OS that is not ready to use and not part of any release yet.", "development.html")
+    out += crumb("08", "In development") + '  <main id="main">\n'
     out += """  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
-      <span class="hud rv"><i>01</i>Zohara Desktop <span class="tag test">Experimental</span></span>
-      <h1 class="rv">A desktop of <em>our own</em>.</h1>
-      <p class="lead rv">A Wayland compositor, a shell with bars and a start menu, and a lock screen, all written in Rust.</p>
-      <p class="note rv"><b>Not in any release.</b> It has been tried in virtual machines only, not on real graphics hardware, and its lock screen has had no independent security review. Zohara OS runs KDE Plasma.</p>
-      """ + frame("assets/img/zohara-desktop.webp", "Zohara Desktop with two windows and its taskbar", "From a test virtual machine.", "zohara desktop", 1280, 800) + "\n    </div></section>\n"
-    out += sec("sizes", "Sizes", "01", "Your sizes", (
-        '        <h2>Every part, <em>on its own</em>.</h2>\n        <p class="lead">Set in a preset file today; a screen with sliders is not built yet. Changes apply while everything runs, and the wallpaper keeps its size.</p>',
-        '<div class="grid g3">' +
-        card("Bars and menu", "Thickness, icons, text, spacing and corners of each bar, and the size of the start menu.", "A") +
-        card("Window frames", "Title bar, border and window buttons, for programs that leave their frame to the desktop.", "B") +
-        card("Pointer", "Its own size.", "C") +
-        '</div>'))
-    out += sec("open", "Open", "02", "Open source", (
-        '        <h2>Share what you <em>improve</em>.</h2>\n        <p class="lead">Zohara Desktop is under the GNU Affero General Public License, version 3 or later: if you give a changed version to others, or let others use it over a network, you offer its source under the same licence.</p>',
-        '<div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-desktop">Source on GitHub &rarr;</a></div>'))
+      <span class="hud rv"><i>01</i>In development <span class="tag test">Early stage</span></span>
+      <h1 class="rv">Early work, <em>not ready yet</em>.</h1>
+      <p class="lead rv">Things being built that you cannot use today. They are not part of Zohara OS, and they will look and behave differently before they are.</p>
+    </div></section>
+"""
+    out += sec("zdesktop", "Zohara Desktop", "01", "Zohara Desktop", (
+        '        <h2>Our own desktop, <em>just begun</em>. <span class="tag test">Very early</span></h2>\n        <p class="lead">A window system, taskbar, start menu and lock screen of our own, written in Rust. It needs a great deal of work, its look is not designed yet, and it is in no release. Zohara OS uses KDE Plasma.</p>',
+        '<div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-desktop">Source on GitHub (AGPL) &rarr;</a></div>'))
     out += "  </main>\n" + FOOT
-    write("desktop.html", out)
+    write("development.html", out)
 
 
 # ══════════════════════════════════════════════════ WELCOME PAGE ════════════════════════════════════════════════════
 def welcome():
     out = head("Zohara Welcome and installer", "The Zohara Welcome app and installer: install, try, or move your files from an old Linux install, with checks at every step.", "welcome.html")
-    out += crumb("08", "Welcome") + '  <main id="main">\n'
+    out += crumb("07", "Welcome") + '  <main id="main">\n'
     out += """  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
       <span class="hud rv"><i>01</i>Zohara Welcome</span>
       <h1 class="rv">Install it, try it, or <em>move in</em>.</h1>
@@ -598,4 +586,4 @@ def welcome():
 
 
 if __name__ == "__main__":
-    home(); settings(); store(); games(); link(); agent(); desktop(); welcome()
+    home(); settings(); store(); games(); link(); agent(); welcome(); development()

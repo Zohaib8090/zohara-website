@@ -28,7 +28,7 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="assets/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261201c">
+  <link rel="stylesheet" href="style.css?v=20261201d">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -95,8 +95,8 @@
         <a href="games.html">Games</a>
         <a href="link.html">Link</a>
         <a href="agent.html">Agent</a>
-        <a href="desktop.html">Desktop</a>
         <a href="welcome.html">Welcome</a>
+        <a href="development.html">In development</a>
         <a href="./#download" class="dl">Download</a>
         <button class="icon-btn" id="theme" aria-label="Switch between dark and light" title="Dark / light">&#9681;</button>
       </nav>
@@ -159,8 +159,8 @@
     <div class="wrap">
       <div class="head rv">
         <span class="hud"><i>05</i>Games</span>
-        <h2>Windows games, <em>no Steam in the way</em>. <span class="tag test">In testing</span></h2>
-        <p class="lead">Games from Steam, Lutris and Heroic show up on their own. In the newest builds, a Windows game or installer opens with a double-click and runs through Proton-GE or Wine, with its own settings for the graphics chip, Game Mode and the performance overlay.</p>
+        <h2>Windows games, <em>no Steam in the way</em>. <span class="tag new">Stable</span></h2>
+        <p class="lead">Games from Steam, Lutris and Heroic show up on their own. With the stable updates, a Windows game or installer opens with a double-click and runs through Proton-GE or Wine, with its own settings for the graphics chip, Game Mode and the performance overlay.</p>
       </div>
 <div class="grid g3"><div class="card rv"><span class="n">01</span><h3>Double-click and play</h3><p><code>.exe</code>, <code>.bat</code>, <code>.msi</code> and shortcuts open with Proton-GE or Wine. Proton-GE is downloaded when you ask for it and checked against its published checksum.</p></div><div class="card rv"><span class="n">02</span><h3>Safety mode</h3><p>A program you have not added as a game runs in a protected space that sees an empty home folder, not your files, passwords or browser.</p></div><div class="card rv"><span class="n">03</span><h3>A gear on every game</h3><p>Graphics chip, Game Mode, MangoHud, DirectX through Vulkan, game options and variables, for Steam, Lutris, Heroic and your own games.</p></div></div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="games.html">How it works &rarr;</a></div>
     </div>
@@ -185,20 +185,10 @@
 <div class="grid g3"><div class="card rv"><span class="n">01</span><h3>Your choice of model</h3><p>Anthropic, OpenAI, Google, OpenAI-compatible hosts, or local models such as Ollama, which need no key.</p></div><div class="card rv"><span class="n">02</span><h3>Permissions</h3><p>In Auto and Manual mode, changes wait for your approval. Every tool call is written to a log on your computer.</p></div><div class="card rv"><span class="n">03</span><h3>Not only on the desktop</h3><p>A quick popup, a terminal client, and an Android app that is in development.</p></div></div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="agent.html">About Zohara Agent &rarr;</a></div>
     </div>
   </section>
-  <section id="zdesktop" data-rail="Our desktop">
-    <div class="wrap">
-      <div class="head rv">
-        <span class="hud"><i>08</i>Zohara Desktop</span>
-        <h2>A desktop of <em>our own</em>. <span class="tag test">Experimental</span></h2>
-        <p class="lead">Our own window system, taskbar, start menu and lock screen, written in Rust, where every part can be sized on its own. It is not in any release yet: Zohara OS runs KDE Plasma.</p>
-      </div>
-<div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="desktop.html">About Zohara Desktop &rarr;</a></div>
-    </div>
-  </section>
   <section id="safe" data-rail="Safe">
     <div class="wrap">
       <div class="head rv">
-        <span class="hud"><i>09</i>Safe by design</span>
+        <span class="hud"><i>08</i>Safe by design</span>
         <h2>Problems get reported, <em>not hidden</em>.</h2>
         <p class="lead">Zohara is careful where careful matters: before an update, before a disk is touched, and when something goes wrong.</p>
       </div>
@@ -208,7 +198,7 @@
   <section id="inside" data-rail="Inside">
     <div class="wrap">
       <div class="head rv">
-        <span class="hud"><i>10</i>What is inside</span>
+        <span class="hud"><i>09</i>What is inside</span>
         <h2>Built on <em>solid parts</em>.</h2>
       </div>
 <div class="grid g2"><div class="card rv"><h3>Arch Linux base</h3><p>With the KDE Plasma 6 desktop on Wayland.</p></div><div class="card rv"><h3>The Zen kernel</h3><p>Tuned for desktop and gaming rather than servers.</p></div><div class="card rv"><h3>NVIDIA open drivers included</h3><p>Supported NVIDIA GPUs need no manual driver setup.</p></div><div class="card rv"><h3>Brave Origin as the browser</h3><p>Brave&rsquo;s ad and tracker blocking without the wallet, VPN or news.</p></div><div class="card rv"><h3>The Calamares installer</h3><p>It can install alongside Windows when it finds it, and never picks &ldquo;Erase disk&rdquo; for you.</p></div><div class="card rv"><h3>Honest status</h3><p>Zohara OS is still being finished. Some Settings pages do not respond yet, and the ISO is built from the latest development work. Please try it in a virtual machine or on a spare computer first.</p></div></div>
@@ -217,7 +207,7 @@
   <section id="download" data-rail="Download">
     <div class="wrap">
       <div class="head rv">
-        <span class="hud"><i>11</i>Download</span>
+        <span class="hud"><i>10</i>Download</span>
         <h2>Try it <em>today</em>.</h2>
         <p class="lead">The ISO is about 4.0 GB. It is hosted on Oracle Cloud object storage, because it is too large for a GitHub release file.</p>
       </div>
@@ -253,7 +243,7 @@
       <div class="cols">
         <div>
           <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
-          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project: Zohara Desktop is AGPL-3.0-or-later, the other Zohara programs use GPL-3.0-or-later and/or MIT-style licences, and this website is MIT. Third-party software keeps its own licences.</p>
+          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project (GPL-3.0-or-later, MIT-style or AGPL-3.0-or-later): each repository says which. This website is MIT. Third-party software keeps its own licences.</p>
         </div>
         <div>
           <p class="fh" role="heading" aria-level="2">Pages</p>
@@ -263,8 +253,8 @@
             <li><a href="games.html">Games</a></li>
             <li><a href="link.html">Zohara Link</a></li>
             <li><a href="agent.html">Zohara Agent</a></li>
-            <li><a href="desktop.html">Zohara Desktop</a></li>
             <li><a href="welcome.html">Welcome and installer</a></li>
+            <li><a href="development.html">In development</a></li>
           </ul>
         </div>
         <div>
@@ -276,13 +266,12 @@
             <li><a href="https://github.com/Zohaib8090/zohara-pipeline">zohara-pipeline</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-link">zohara-link</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-agent">zohara-agent</a></li>
-            <li><a href="https://github.com/Zohaib8090/zohara-desktop">zohara-desktop</a></li>
           </ul>
         </div>
       </div>
       <p class="legal">Zohara&trade;, Zohara OS&trade; and the Zohara logo are trademarks of Zohaib Baig. Windows is a trademark of Microsoft. Zohara OS is an independent project and is not affiliated with or endorsed by Microsoft, Brave Software, Valve, or Arch Linux.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261201c"></script>
+  <script src="site.js?v=20261201d"></script>
 </body>
 </html>

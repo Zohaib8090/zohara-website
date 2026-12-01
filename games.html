@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zohara Games: Windows games with no Steam in the way</title>
-  <meta name="description" content="Windows programs and games open with a double-click through Proton-GE or Wine, with settings for every game, on Zohara OS. In testing.">
+  <meta name="description" content="Windows programs and games open with a double-click through Proton-GE or Wine, with settings for every game, on Zohara OS.">
   <meta name="theme-color" content="#080B10">
   <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="Zohara Games: Windows games with no Steam in the way">
-  <meta property="og:description" content="Windows programs and games open with a double-click through Proton-GE or Wine, with settings for every game, on Zohara OS. In testing.">
+  <meta property="og:description" content="Windows programs and games open with a double-click through Proton-GE or Wine, with settings for every game, on Zohara OS.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zohara OS">
@@ -21,14 +21,14 @@
   <meta property="og:image:alt" content="Zohara OS: a Linux that feels like home, with its desktop, taskbar and Start menu">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zohara Games: Windows games with no Steam in the way">
-  <meta name="twitter:description" content="Windows programs and games open with a double-click through Proton-GE or Wine, with settings for every game, on Zohara OS. In testing.">
+  <meta name="twitter:description" content="Windows programs and games open with a double-click through Proton-GE or Wine, with settings for every game, on Zohara OS.">
   <meta name="twitter:image" content="https://zohara-website.onrender.com/assets/img/settings-gaming.webp">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="assets/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261201c">
+  <link rel="stylesheet" href="style.css?v=20261201d">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -43,8 +43,8 @@
         <a href="games.html" aria-current="page">Games</a>
         <a href="link.html">Link</a>
         <a href="agent.html">Agent</a>
-        <a href="desktop.html">Desktop</a>
         <a href="welcome.html">Welcome</a>
+        <a href="development.html">In development</a>
         <a href="./#download" class="dl">Download</a>
         <button class="icon-btn" id="theme" aria-label="Switch between dark and light" title="Dark / light">&#9681;</button>
       </nav>
@@ -53,14 +53,14 @@
   <div class="crumb"><div class="wrap"><span>04</span><span>/</span><b>Games</b></div></div>
   <main id="main">
   <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
-      <span class="hud rv"><i>01</i>Games <span class="tag test">In testing</span></span>
+      <span class="hud rv"><i>01</i>Games <span class="tag new">Stable</span></span>
       <h1 class="rv">Play Windows games <em>without Steam</em> in the middle.</h1>
       <p class="lead rv">The layers that run Windows games live in the operating system. You turn them on in Settings, then double-click a game. Steam is not needed for that, and a Steam, Lutris or Heroic game still gets the same per-game settings.</p>
-      <p class="note rv"><b>In testing.</b> Everything on this page is built and being tested in the development channel. It is not in the 1.1 ISO, and it has been tried on one laptop (Intel and NVIDIA graphics), not on AMD.</p>
+      <p class="note ok rv"><b>In stable.</b> Everything on this page is in the stable update channel. The 1.1 ISO is older, so update once after installing. It has been tried on a laptop with Intel and NVIDIA graphics, not yet on AMD.</p>
       <figure class="frame rv">
           <div class="bar2"><span></span><span></span><span></span><em>gaming</em></div>
           <a href="assets/img/settings-gaming.webp"><img src="assets/img/settings-gaming.webp" alt="The Gaming page in Settings (Zohara OS 1.1)" width="1280" height="877" loading="lazy"></a>
-          <figcaption>The Gaming page in Zohara OS 1.1. The newer parts below are in the development channel.</figcaption>
+          <figcaption>The Gaming page in Zohara OS 1.1. The newer parts below arrive with the stable updates.</figcaption>
         </figure>
     </div></section>
   <section id="double" data-rail="Double-click">
@@ -68,7 +68,7 @@
       <div class="head rv">
         <span class="hud"><i>02</i>Double-click and play</span>
         <h2>Windows programs <em>just open</em>.</h2>
-        <p class="lead">Turn on &ldquo;Open Windows programs with a double-click&rdquo; in Settings (it is on by default in the newest builds). Then <code>.exe</code>, <code>.bat</code>, <code>.msi</code> and Windows shortcuts open from your file manager.</p>
+        <p class="lead">Turn on &ldquo;Open Windows programs with a double-click&rdquo; in Settings (it is on by default once you have updated). Then <code>.exe</code>, <code>.bat</code>, <code>.msi</code> and Windows shortcuts open from your file manager.</p>
       </div>
 <div class="split"><ul class="ticks rv"><li><b>Proton-GE</b> is Valve&rsquo;s Proton plus extra fixes for more games. It is downloaded when you ask (about 565 MB) and checked against the published checksum before it is unpacked.</li><li><b>Plain Wine</b> is the other choice, for programs that do better without Proton.</li><li><b>One Windows folder per game</b>, so a game&rsquo;s settings and saves stay together. Programs an installer made can be found and added as games, with the program&rsquo;s own icon.</li><li><b>Right-click</b> a Windows file to run it once with Proton-GE, with Wine, or on the dedicated graphics chip, or to add it as a game.</li><li><b>When something fails to start,</b> you get a notice with an &ldquo;Open the log&rdquo; button, and every game keeps its own log.</li></ul><div class="note ok rv"><b>On a laptop with two graphics chips</b>, each game can be told to use the dedicated one, and a live view shows which chip every running app is on, with load, memory and temperature, without waking a sleeping chip.</div></div>
     </div>
@@ -108,7 +108,7 @@
       <div class="cols">
         <div>
           <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
-          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project: Zohara Desktop is AGPL-3.0-or-later, the other Zohara programs use GPL-3.0-or-later and/or MIT-style licences, and this website is MIT. Third-party software keeps its own licences.</p>
+          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project (GPL-3.0-or-later, MIT-style or AGPL-3.0-or-later): each repository says which. This website is MIT. Third-party software keeps its own licences.</p>
         </div>
         <div>
           <p class="fh" role="heading" aria-level="2">Pages</p>
@@ -118,8 +118,8 @@
             <li><a href="games.html">Games</a></li>
             <li><a href="link.html">Zohara Link</a></li>
             <li><a href="agent.html">Zohara Agent</a></li>
-            <li><a href="desktop.html">Zohara Desktop</a></li>
             <li><a href="welcome.html">Welcome and installer</a></li>
+            <li><a href="development.html">In development</a></li>
           </ul>
         </div>
         <div>
@@ -131,13 +131,12 @@
             <li><a href="https://github.com/Zohaib8090/zohara-pipeline">zohara-pipeline</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-link">zohara-link</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-agent">zohara-agent</a></li>
-            <li><a href="https://github.com/Zohaib8090/zohara-desktop">zohara-desktop</a></li>
           </ul>
         </div>
       </div>
       <p class="legal">Zohara&trade;, Zohara OS&trade; and the Zohara logo are trademarks of Zohaib Baig. Windows is a trademark of Microsoft. Zohara OS is an independent project and is not affiliated with or endorsed by Microsoft, Brave Software, Valve, or Arch Linux.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261201c"></script>
+  <script src="site.js?v=20261201d"></script>
 </body>
 </html>
