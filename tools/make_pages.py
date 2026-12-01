@@ -8,7 +8,7 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://zohara-website.onrender.com"
 ISO_URL = "https://objectstorage.ap-mumbai-1.oraclecloud.com/n/bm27e3oxmp04/b/zohara-os/o/zohara-os-2026.10.10-x86_64.iso"
-V = "20261112a"  # bump when style.css or site.js change, so browsers fetch the new files
+V = "20261201a"  # bump when style.css or site.js change, so browsers fetch the new files
 ISO_SHA = "9a4602141595fe8d1c2dc31ac0b0632ee1f6202a9db07e8943dab4fbce39518e"
 
 NAV = [("index.html", "Home"), ("settings.html", "Settings"), ("store.html", "Store"), ("games.html", "Games"),
@@ -61,7 +61,7 @@ def head(title, desc, page, image="assets/og-image.jpg", extra=""):
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="./" aria-label="Zohara OS, home"><img src="assets/logo.svg" alt="" width="30" height="30">Zohara OS</a>
+      <a class="brand" href="./" aria-label="Zohara OS, home"><img src="assets/logo.svg" alt="" width="30" height="30">Zohara OS<sup class="tm">&trade;</sup></a>
       <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
       <nav class="nav" id="nav" aria-label="Main">
 {chr(10).join(f'        <a href="{h}"' + (' aria-current="page"' if h == page else '') + f'>{t}</a>' for h, t in NAV)}
@@ -82,7 +82,7 @@ FOOT = """  <footer class="site-footer">
     <div class="wrap">
       <div class="cols">
         <div>
-          <p class="fh" role="heading" aria-level="2">Zohara OS</p>
+          <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
           <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Dual-licensed under MIT and GPL-3.0-or-later; third-party software keeps its own licenses.</p>
         </div>
         <div>
@@ -106,7 +106,7 @@ FOOT = """  <footer class="site-footer">
           </ul>
         </div>
       </div>
-      <p class="legal">Windows is a trademark of Microsoft. Zohara OS is an independent project and is not affiliated with or endorsed by Microsoft, Brave Software, Valve, or Arch Linux.</p>
+      <p class="legal">Zohara&trade;, Zohara OS&trade; and the Zohara logo are trademarks of Zohaib Baig. Windows is a trademark of Microsoft. Zohara OS is an independent project and is not affiliated with or endorsed by Microsoft, Brave Software, Valve, or Arch Linux.</p>
     </div>
   </footer>
   <script src="site.js?v={V}"></script>

@@ -30,6 +30,8 @@ Pages > branch `main`, folder `/`). Nothing on the page depends on the host: all
 
 ## Keeping it true
 
+- The name carries **&trade;**, never the registered sign &reg;: "Zohara" is not a registered trademark. Use &reg; only if and where it
+  becomes registered.
 - Every claim on the page was checked against the repositories or in the VM. Update the download section when
   a direct ISO link exists, and the requirements table if the README's requirements change.
 - Screenshots: retake them when the look changes. Look at every picture before it goes on the page: a capture shows every window of

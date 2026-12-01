@@ -74,6 +74,9 @@ kbd { border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5
 .bar { display: flex; align-items: center; gap: 18px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
 .brand img { width: 30px; height: 30px; }
+/* the trademark sign: small and raised, without pushing the line apart or away from the name */
+.tm { font-size: 0.62em; font-weight: 600; line-height: 0; position: relative; top: -0.5em; vertical-align: baseline; }
+.brand .tm { margin-left: -8px; align-self: flex-start; top: 0.9em; }
 .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
 .nav a { font: 500 0.78rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 10px 11px; border: 1px solid transparent; border-radius: 4px; }
 .nav a:hover { color: var(--text); border-color: var(--line2); }
