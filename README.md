@@ -32,6 +32,8 @@ Pages > branch `main`, folder `/`). Nothing on the page depends on the host: all
 
 ## Keeping it true
 
+- The host (Render) keeps serving a file after it is deleted. To take something off the site, **replace** it: that is why
+  `desktop.html` only sends visitors on, and `assets/img/zohara-desktop.webp` is a copy of the Plasma picture.
 - The main pages show Zohara OS as it is, with Plasma screenshots. No pictures of the unfinished Zohara Desktop anywhere;
   early work is mentioned only on `development.html`.
 - The name carries **&trade;**, never the registered sign &reg;: "Zohara" is not a registered trademark. Use &reg; only if and where it

@@ -33,7 +33,8 @@ class P(HTMLParser):
         if s._ld: s.ld.append(d)
 
 
-pages = sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("google"))
+# a page that only sends the visitor on (a moved page) is not a page of its own
+pages = sorted(p for p in ROOT.glob("*.html") if not p.name.startswith("google") and 'http-equiv="refresh"' not in p.read_text(encoding="utf-8"))
 parsed = {p.name: P() for p in pages}
 for p in pages: parsed[p.name].feed(p.read_text(encoding="utf-8"))
 titles, descs = {}, {}
