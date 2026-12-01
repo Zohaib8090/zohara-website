@@ -8,7 +8,7 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://zohara-website.onrender.com"
 ISO_URL = "https://objectstorage.ap-mumbai-1.oraclecloud.com/n/bm27e3oxmp04/b/zohara-os/o/zohara-os-2026.10.10-x86_64.iso"
-V = "20261201d"  # bump when style.css or site.js change, so browsers fetch the new files
+V = "20261201e"  # bump when style.css or site.js change, so browsers fetch the new files
 ISO_SHA = "9a4602141595fe8d1c2dc31ac0b0632ee1f6202a9db07e8943dab4fbce39518e"
 
 NAV = [("index.html", "Home"), ("settings.html", "Settings"), ("store.html", "Store"), ("games.html", "Games"),

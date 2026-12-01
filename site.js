@@ -34,10 +34,12 @@
 
   // ── download counter ──
   // An empty POST, no cookie or data. The link itself goes straight to the storage, so the download never depends on it.
+  // A plain fetch, not sendBeacon: common content blockers drop every "ping" to another site, so nothing was counted.
   function countDownload(e) {
     var a = e.target.closest && e.target.closest('a[href$=".iso"]');
-    if (!a || (e.type === "auxclick" && e.button !== 1) || !navigator.sendBeacon) return;
-    try { navigator.sendBeacon("https://publicasiaserver.duckdns.org/hit"); } catch (err) {}
+    if (!a || (e.type === "auxclick" && e.button !== 1) || !window.fetch) return;
+    fetch("https://publicasiaserver.duckdns.org/hit", { method: "POST", mode: "no-cors", keepalive: true, credentials: "omit" })
+      .catch(function () {});
   }
   document.addEventListener("click", countDownload);
   document.addEventListener("auxclick", countDownload);
