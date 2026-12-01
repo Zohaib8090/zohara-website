@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zohara Desktop: our own desktop, in development</title>
+  <meta name="description" content="Zohara Desktop is our own window system, bar, start menu and lock screen in Rust. Experimental, not in any release yet. Open source under the AGPL.">
+  <meta name="theme-color" content="#080B10">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="Zohara Desktop: our own desktop, in development">
+  <meta property="og:description" content="Zohara Desktop is our own window system, bar, start menu and lock screen in Rust. Experimental, not in any release yet. Open source under the AGPL.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zohara OS">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://zohara-website.onrender.com/desktop.html">
+  <meta property="og:url" content="https://zohara-website.onrender.com/desktop.html">
+  <meta property="og:image" content="https://zohara-website.onrender.com/assets/img/zohara-desktop.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zohara OS: a Linux that feels like home, with its desktop, taskbar and Start menu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zohara Desktop: our own desktop, in development">
+  <meta name="twitter:description" content="Zohara Desktop is our own window system, bar, start menu and lock screen in Rust. Experimental, not in any release yet. Open source under the AGPL.">
+  <meta name="twitter:image" content="https://zohara-website.onrender.com/assets/img/zohara-desktop.webp">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <link rel="stylesheet" href="style.css?v=20261201c">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Zohara OS, home"><img src="assets/logo.svg" alt="" width="30" height="30">Zohara OS<sup class="tm">&trade;</sup></a>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="settings.html">Settings</a>
+        <a href="store.html">Store</a>
+        <a href="games.html">Games</a>
+        <a href="link.html">Link</a>
+        <a href="agent.html">Agent</a>
+        <a href="desktop.html" aria-current="page">Desktop</a>
+        <a href="welcome.html">Welcome</a>
+        <a href="./#download" class="dl">Download</a>
+        <button class="icon-btn" id="theme" aria-label="Switch between dark and light" title="Dark / light">&#9681;</button>
+      </nav>
+    </div>
+  </header>
+  <div class="crumb"><div class="wrap"><span>07</span><span>/</span><b>Desktop</b></div></div>
+  <main id="main">
+  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
+      <span class="hud rv"><i>01</i>Zohara Desktop <span class="tag test">Experimental</span></span>
+      <h1 class="rv">A desktop of <em>our own</em>.</h1>
+      <p class="lead rv">A Wayland compositor, a shell with bars and a start menu, and a lock screen, all written in Rust.</p>
+      <p class="note rv"><b>Not in any release.</b> It has been tried in virtual machines only, not on real graphics hardware, and its lock screen has had no independent security review. Zohara OS runs KDE Plasma.</p>
+      <figure class="frame rv">
+          <div class="bar2"><span></span><span></span><span></span><em>zohara desktop</em></div>
+          <a href="assets/img/zohara-desktop.webp"><img src="assets/img/zohara-desktop.webp" alt="Zohara Desktop with two windows and its taskbar" width="1280" height="800" loading="lazy"></a>
+          <figcaption>From a test virtual machine.</figcaption>
+        </figure>
+    </div></section>
+  <section id="sizes" data-rail="Sizes">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="hud"><i>02</i>Your sizes</span>
+        <h2>Every part, <em>on its own</em>.</h2>
+        <p class="lead">Set in a preset file today; a screen with sliders is not built yet. Changes apply while everything runs, and the wallpaper keeps its size.</p>
+      </div>
+<div class="grid g3"><div class="card rv"><span class="n">A</span><h3>Bars and menu</h3><p>Thickness, icons, text, spacing and corners of each bar, and the size of the start menu.</p></div><div class="card rv"><span class="n">B</span><h3>Window frames</h3><p>Title bar, border and window buttons, for programs that leave their frame to the desktop.</p></div><div class="card rv"><span class="n">C</span><h3>Pointer</h3><p>Its own size.</p></div></div>
+    </div>
+  </section>
+  <section id="open" data-rail="Open">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="hud"><i>03</i>Open source</span>
+        <h2>Share what you <em>improve</em>.</h2>
+        <p class="lead">Zohara Desktop is under the GNU Affero General Public License, version 3 or later: if you give a changed version to others, or let others use it over a network, you offer its source under the same licence.</p>
+      </div>
+<div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-desktop">Source on GitHub &rarr;</a></div>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
+          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project: Zohara Desktop is AGPL-3.0-or-later, the other Zohara programs use GPL-3.0-or-later and/or MIT-style licences, and this website is MIT. Third-party software keeps its own licences.</p>
+        </div>
+        <div>
+          <p class="fh" role="heading" aria-level="2">Pages</p>
+          <ul>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="link.html">Zohara Link</a></li>
+            <li><a href="agent.html">Zohara Agent</a></li>
+            <li><a href="desktop.html">Zohara Desktop</a></li>
+            <li><a href="welcome.html">Welcome and installer</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fh" role="heading" aria-level="2">Source</p>
+          <ul>
+            <li><a href="https://github.com/Zohaib8090/zohara">zohara</a>: the ISO, Store, Welcome, voice typing</li>
+            <li><a href="https://github.com/Zohaib8090/zohara-settings">zohara-settings</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-packages">zohara-packages</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-pipeline">zohara-pipeline</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-link">zohara-link</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-agent">zohara-agent</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-desktop">zohara-desktop</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">Zohara&trade;, Zohara OS&trade; and the Zohara logo are trademarks of Zohaib Baig. Windows is a trademark of Microsoft. Zohara OS is an independent project and is not affiliated with or endorsed by Microsoft, Brave Software, Valve, or Arch Linux.</p>
+    </div>
+  </footer>
+  <script src="site.js?v=20261201c"></script>
+</body>
+</html>

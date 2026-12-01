@@ -28,7 +28,7 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="assets/site.webmanifest">
-  <link rel="stylesheet" href="style.css?v=20261201b">
+  <link rel="stylesheet" href="style.css?v=20261201c">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -94,6 +94,8 @@
         <a href="store.html">Store</a>
         <a href="games.html">Games</a>
         <a href="link.html">Link</a>
+        <a href="agent.html">Agent</a>
+        <a href="desktop.html">Desktop</a>
         <a href="welcome.html">Welcome</a>
         <a href="./#download" class="dl">Download</a>
         <button class="icon-btn" id="theme" aria-label="Switch between dark and light" title="Dark / light">&#9681;</button>
@@ -167,16 +169,36 @@
     <div class="wrap">
       <div class="head rv">
         <span class="hud"><i>06</i>Zohara Link</span>
-        <h2>Your phone and your computer, <em>together</em>. <span class="tag test">In development</span></h2>
+        <h2>Your phone and your computer, <em>together</em>. <span class="tag test">Available in alpha</span></h2>
         <p class="lead">A companion for Android: share the clipboard, send files, see phone notifications on the desktop, and use the phone as a touchpad, keyboard and game controller. Pairing is a PIN you type once; nothing leaves your network unless you set up Tailscale.</p>
       </div>
 <div class="grid g3"><div class="card rv"><span class="n">01</span><h3>Clipboard, files, notifications</h3><p>Copy on one, paste on the other. Send a file either way. Phone notifications appear on the desktop.</p></div><div class="card rv"><span class="n">02</span><h3>A touchpad that feels like one</h3><p>Pointer acceleration, two-finger scroll, tap to click, tap-and-drag. Events go straight to a virtual input device.</p></div><div class="card rv"><span class="n">03</span><h3>A game controller</h3><p>The phone shows up on the computer as a wired Xbox 360 controller, with sticks, triggers, a direction pad and buttons.</p></div></div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="link.html">About Zohara Link &rarr;</a></div>
     </div>
   </section>
+  <section id="agent" data-rail="Agent">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="hud"><i>07</i>Zohara Agent</span>
+        <h2>An assistant that <em>asks first</em>. <span class="tag test">Available in alpha</span></h2>
+        <p class="lead">Chat with the AI model you choose, a cloud one or one running on your own computer, and let it look at and work on your computer through tools, under the permission mode you set.</p>
+      </div>
+<div class="grid g3"><div class="card rv"><span class="n">01</span><h3>Your choice of model</h3><p>Anthropic, OpenAI, Google, OpenAI-compatible hosts, or local models such as Ollama, which need no key.</p></div><div class="card rv"><span class="n">02</span><h3>Permissions</h3><p>In Auto and Manual mode, changes wait for your approval. Every tool call is written to a log on your computer.</p></div><div class="card rv"><span class="n">03</span><h3>Not only on the desktop</h3><p>A quick popup, a terminal client, and an Android app that is in development.</p></div></div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="agent.html">About Zohara Agent &rarr;</a></div>
+    </div>
+  </section>
+  <section id="zdesktop" data-rail="Our desktop">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="hud"><i>08</i>Zohara Desktop</span>
+        <h2>A desktop of <em>our own</em>. <span class="tag test">Experimental</span></h2>
+        <p class="lead">Our own window system, taskbar, start menu and lock screen, written in Rust, where every part can be sized on its own. It is not in any release yet: Zohara OS runs KDE Plasma.</p>
+      </div>
+<div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="desktop.html">About Zohara Desktop &rarr;</a></div>
+    </div>
+  </section>
   <section id="safe" data-rail="Safe">
     <div class="wrap">
       <div class="head rv">
-        <span class="hud"><i>07</i>Safe by design</span>
+        <span class="hud"><i>09</i>Safe by design</span>
         <h2>Problems get reported, <em>not hidden</em>.</h2>
         <p class="lead">Zohara is careful where careful matters: before an update, before a disk is touched, and when something goes wrong.</p>
       </div>
@@ -186,7 +208,7 @@
   <section id="inside" data-rail="Inside">
     <div class="wrap">
       <div class="head rv">
-        <span class="hud"><i>08</i>What is inside</span>
+        <span class="hud"><i>10</i>What is inside</span>
         <h2>Built on <em>solid parts</em>.</h2>
       </div>
 <div class="grid g2"><div class="card rv"><h3>Arch Linux base</h3><p>With the KDE Plasma 6 desktop on Wayland.</p></div><div class="card rv"><h3>The Zen kernel</h3><p>Tuned for desktop and gaming rather than servers.</p></div><div class="card rv"><h3>NVIDIA open drivers included</h3><p>Supported NVIDIA GPUs need no manual driver setup.</p></div><div class="card rv"><h3>Brave Origin as the browser</h3><p>Brave&rsquo;s ad and tracker blocking without the wallet, VPN or news.</p></div><div class="card rv"><h3>The Calamares installer</h3><p>It can install alongside Windows when it finds it, and never picks &ldquo;Erase disk&rdquo; for you.</p></div><div class="card rv"><h3>Honest status</h3><p>Zohara OS is still being finished. Some Settings pages do not respond yet, and the ISO is built from the latest development work. Please try it in a virtual machine or on a spare computer first.</p></div></div>
@@ -195,7 +217,7 @@
   <section id="download" data-rail="Download">
     <div class="wrap">
       <div class="head rv">
-        <span class="hud"><i>09</i>Download</span>
+        <span class="hud"><i>11</i>Download</span>
         <h2>Try it <em>today</em>.</h2>
         <p class="lead">The ISO is about 4.0 GB. It is hosted on Oracle Cloud object storage, because it is too large for a GitHub release file.</p>
       </div>
@@ -231,7 +253,7 @@
       <div class="cols">
         <div>
           <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
-          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Dual-licensed under MIT and GPL-3.0-or-later; third-party software keeps its own licenses.</p>
+          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project: Zohara Desktop is AGPL-3.0-or-later, the other Zohara programs use GPL-3.0-or-later and/or MIT-style licences, and this website is MIT. Third-party software keeps its own licences.</p>
         </div>
         <div>
           <p class="fh" role="heading" aria-level="2">Pages</p>
@@ -240,6 +262,8 @@
             <li><a href="store.html">Store</a></li>
             <li><a href="games.html">Games</a></li>
             <li><a href="link.html">Zohara Link</a></li>
+            <li><a href="agent.html">Zohara Agent</a></li>
+            <li><a href="desktop.html">Zohara Desktop</a></li>
             <li><a href="welcome.html">Welcome and installer</a></li>
           </ul>
         </div>
@@ -251,12 +275,14 @@
             <li><a href="https://github.com/Zohaib8090/zohara-packages">zohara-packages</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-pipeline">zohara-pipeline</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-link">zohara-link</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-agent">zohara-agent</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-desktop">zohara-desktop</a></li>
           </ul>
         </div>
       </div>
       <p class="legal">Zohara&trade;, Zohara OS&trade; and the Zohara logo are trademarks of Zohaib Baig. Windows is a trademark of Microsoft. Zohara OS is an independent project and is not affiliated with or endorsed by Microsoft, Brave Software, Valve, or Arch Linux.</p>
     </div>
   </footer>
-  <script src="site.js?v=20261201b"></script>
+  <script src="site.js?v=20261201c"></script>
 </body>
 </html>

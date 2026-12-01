@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the website&rsquo;s pages (index, settings, store, games, link, welcome) from the text below, so the header, footer and
+"""Writes the website&rsquo;s pages (index, settings, store, games, link, agent, desktop, welcome) from the text below, so the header, footer and
 rail are identical everywhere. The result is plain static HTML that is committed: hosting needs no build step, and this script
 only has to be run again when the text changes:  python3 tools/make_pages.py
 """
@@ -8,11 +8,12 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://zohara-website.onrender.com"
 ISO_URL = "https://objectstorage.ap-mumbai-1.oraclecloud.com/n/bm27e3oxmp04/b/zohara-os/o/zohara-os-2026.10.10-x86_64.iso"
-V = "20261201b"  # bump when style.css or site.js change, so browsers fetch the new files
+V = "20261201c"  # bump when style.css or site.js change, so browsers fetch the new files
 ISO_SHA = "9a4602141595fe8d1c2dc31ac0b0632ee1f6202a9db07e8943dab4fbce39518e"
 
 NAV = [("index.html", "Home"), ("settings.html", "Settings"), ("store.html", "Store"), ("games.html", "Games"),
-       ("link.html", "Link"), ("welcome.html", "Welcome")]
+       ("link.html", "Link"), ("agent.html", "Agent"), ("desktop.html", "Desktop"),
+       ("welcome.html", "Welcome")]
 
 
 def e(s):
@@ -83,7 +84,7 @@ FOOT = """  <footer class="site-footer">
       <div class="cols">
         <div>
           <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
-          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Dual-licensed under MIT and GPL-3.0-or-later; third-party software keeps its own licenses.</p>
+          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project: Zohara Desktop is AGPL-3.0-or-later, the other Zohara programs use GPL-3.0-or-later and/or MIT-style licences, and this website is MIT. Third-party software keeps its own licences.</p>
         </div>
         <div>
           <p class="fh" role="heading" aria-level="2">Pages</p>
@@ -92,6 +93,8 @@ FOOT = """  <footer class="site-footer">
             <li><a href="store.html">Store</a></li>
             <li><a href="games.html">Games</a></li>
             <li><a href="link.html">Zohara Link</a></li>
+            <li><a href="agent.html">Zohara Agent</a></li>
+            <li><a href="desktop.html">Zohara Desktop</a></li>
             <li><a href="welcome.html">Welcome and installer</a></li>
           </ul>
         </div>
@@ -103,6 +106,8 @@ FOOT = """  <footer class="site-footer">
             <li><a href="https://github.com/Zohaib8090/zohara-packages">zohara-packages</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-pipeline">zohara-pipeline</a></li>
             <li><a href="https://github.com/Zohaib8090/zohara-link">zohara-link</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-agent">zohara-agent</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-desktop">zohara-desktop</a></li>
           </ul>
         </div>
       </div>
@@ -226,13 +231,23 @@ def home():
         card("A gear on every game", "Graphics chip, Game Mode, MangoHud, DirectX through Vulkan, game options and variables, for Steam, Lutris, Heroic and your own games.", "03") +
         '</div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="games.html">How it works &rarr;</a></div>'))
     out += sec("link", "Link", "06", "Zohara Link", (
-        '        <h2>Your phone and your computer, <em>together</em>. <span class="tag test">In development</span></h2>\n        <p class="lead">A companion for Android: share the clipboard, send files, see phone notifications on the desktop, and use the phone as a touchpad, keyboard and game controller. Pairing is a PIN you type once; nothing leaves your network unless you set up Tailscale.</p>',
+        '        <h2>Your phone and your computer, <em>together</em>. <span class="tag test">Available in alpha</span></h2>\n        <p class="lead">A companion for Android: share the clipboard, send files, see phone notifications on the desktop, and use the phone as a touchpad, keyboard and game controller. Pairing is a PIN you type once; nothing leaves your network unless you set up Tailscale.</p>',
         '<div class="grid g3">' +
         card("Clipboard, files, notifications", "Copy on one, paste on the other. Send a file either way. Phone notifications appear on the desktop.", "01") +
         card("A touchpad that feels like one", "Pointer acceleration, two-finger scroll, tap to click, tap-and-drag. Events go straight to a virtual input device.", "02") +
         card("A game controller", "The phone shows up on the computer as a wired Xbox 360 controller, with sticks, triggers, a direction pad and buttons.", "03") +
         '</div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="link.html">About Zohara Link &rarr;</a></div>'))
-    out += sec("safe", "Safe", "07", "Safe by design", (
+    out += sec("agent", "Agent", "07", "Zohara Agent", (
+        '        <h2>An assistant that <em>asks first</em>. <span class="tag test">Available in alpha</span></h2>\n        <p class="lead">Chat with the AI model you choose, a cloud one or one running on your own computer, and let it look at and work on your computer through tools, under the permission mode you set.</p>',
+        '<div class="grid g3">' +
+        card("Your choice of model", "Anthropic, OpenAI, Google, OpenAI-compatible hosts, or local models such as Ollama, which need no key.", "01") +
+        card("Permissions", "In Auto and Manual mode, changes wait for your approval. Every tool call is written to a log on your computer.", "02") +
+        card("Not only on the desktop", "A quick popup, a terminal client, and an Android app that is in development.", "03") +
+        '</div><div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="agent.html">About Zohara Agent &rarr;</a></div>'))
+    out += sec("zdesktop", "Our desktop", "08", "Zohara Desktop", (
+        '        <h2>A desktop of <em>our own</em>. <span class="tag test">Experimental</span></h2>\n        <p class="lead">Our own window system, taskbar, start menu and lock screen, written in Rust, where every part can be sized on its own. It is not in any release yet: Zohara OS runs KDE Plasma.</p>',
+        '<div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="desktop.html">About Zohara Desktop &rarr;</a></div>'))
+    out += sec("safe", "Safe", "09", "Safe by design", (
         '        <h2>Problems get reported, <em>not hidden</em>.</h2>\n        <p class="lead">Zohara is careful where careful matters: before an update, before a disk is touched, and when something goes wrong.</p>',
         '<div class="grid g3">' +
         card("Snapshots around updates", "On Btrfs, a snapshot is taken before and after every package change, so there is something to go back to.", "A") +
@@ -242,7 +257,7 @@ def home():
         card("Updates you can say no to", "Programs that fit your hardware are suggested, and you can decline any of them.", "E") +
         card("Notify, never surprise", "Update checks tell you; they do not install on their own.", "F") +
         '</div>'))
-    out += sec("inside", "Inside", "08", "What is inside", (
+    out += sec("inside", "Inside", "10", "What is inside", (
         '        <h2>Built on <em>solid parts</em>.</h2>',
         '<div class="grid g2">' +
         card("Arch Linux base", "With the KDE Plasma 6 desktop on Wayland.") +
@@ -252,7 +267,7 @@ def home():
         card("The Calamares installer", "It can install alongside Windows when it finds it, and never picks &ldquo;Erase disk&rdquo; for you.") +
         card("Honest status", "Zohara OS is still being finished. Some Settings pages do not respond yet, and the ISO is built from the latest development work. Please try it in a virtual machine or on a spare computer first.") +
         '</div>'))
-    out += sec("download", "Download", "09", "Download", (
+    out += sec("download", "Download", "11", "Download", (
         '        <h2>Try it <em>today</em>.</h2>\n        <p class="lead">The ISO is about 4.0 GB. It is hosted on Oracle Cloud object storage, because it is too large for a GitHub release file.</p>',
         f"""<div class="split">
         <div class="rv" style="display:grid;gap:18px">
@@ -434,20 +449,20 @@ def games():
 
 # ════════════════════════════════════════════════════ LINK PAGE ═════════════════════════════════════════════════════
 def link():
-    out = head("Zohara Link: your phone and your computer, together", "Zohara Link is an Android companion for Zohara OS: share the clipboard, send files, see notifications, use the phone as touchpad or keyboard. In development.", "link.html")
+    out = head("Zohara Link: your phone and your computer, together", "Zohara Link joins your phone and Zohara OS: clipboard, files, notifications, touchpad, keyboard and more. Newest features in alpha.", "link.html")
     out += crumb("05", "Link") + '  <main id="main">\n'
     out += """  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
-      <span class="hud rv"><i>01</i>Zohara Link <span class="tag test">In development</span></span>
+      <span class="hud rv"><i>01</i>Zohara Link <span class="tag test">Available in alpha</span></span>
       <h1 class="rv">Your phone and your computer, <em>together</em>.</h1>
       <p class="lead rv">A companion for Android that shares your clipboard and files, shows your phone&rsquo;s notifications on the desktop, and turns the phone into a touchpad, a keyboard and a game controller.</p>
-      <p class="note rv"><b>Not released.</b> The computer side is in the development channel. The Android app is a test build that is not on any store: it installs from GitHub and has had builds and tests, but little use on real phones yet.</p>
+      <p class="note rv"><b>Still in development.</b> The newest features are in the alpha channel; an earlier version of the computer side is also in stable. The Android app is a test build that is not on any app store, and it has had little use on real phones yet.</p>
     </div></section>
 """
     out += sec("share", "Share", "01", "Share", (
         '        <h2>Clipboard, files, <em>notifications</em>.</h2>',
         '<div class="grid g3">' +
         card("Clipboard", "Copy on one, paste on the other.", "A") +
-        card("Files", "Send a file from the phone to the computer, or from the computer to the phone.", "B") +
+        card("Files", "Send files either way, several at once or a whole folder. The phone asks before it saves what the computer sends.", "B") +
         card("Notifications and media", "Phone notifications appear on the desktop; play, pause and skip from the phone.", "C") +
         '</div>'))
     out += sec("control", "Control", "02", "Control", (
@@ -456,7 +471,8 @@ def link():
             "<b>Touchpad.</b> Pointer acceleration, tap to click, two-finger tap to right-click, two-finger drag to scroll smoothly, tap-then-drag to hold the button.",
             "<b>Keyboard</b> keys, including held keys, and typing.",
             "<b>Game controller.</b> The phone appears as a wired Xbox 360 controller, the one every game and Steam already know: two sticks, two triggers, a direction pad and eleven buttons.",
-            "<b>Full-screen remote.</b> See the screen and control it as a touchpad or a touch screen."]) +
+            "<b>Full-screen remote.</b> See the screen and control it as a touchpad or a touch screen.",
+            "<b>Lock the computer</b> from the phone."]) +
         '<div class="note rv"><b>You decide.</b> A phone may only see the screen or control the mouse when you switch that on for it in Settings &gt; Zohara Link. Both are off until you choose.</div></div>'))
     out += sec("stream", "Stream", "03", "Game streaming", (
         '        <h2>Live video from the computer <em>to the phone</em>. <span class="tag test">In development</span></h2>\n        <p class="lead">The screen is captured through the desktop&rsquo;s own screen-sharing permission, encoded with a hardware video encoder, and sent as live video with WebRTC. The phone decodes it with its own hardware.</p>',
@@ -466,7 +482,14 @@ def link():
             "<b>Input travels back</b> on the same stream.",
             "<b>One-time permission.</b> The desktop asks once whether Zohara Link may share the screen."]) +
         '<div class="note rv"><b>Honest status.</b> The pieces are built and tested separately: a whole test stream between two programs, the signalling against the real daemon, and the screen-sharing permission on a real laptop. A stream to a real phone has not been tried yet, and delay has not been measured. Sound is not built.</div></div>'))
-    out += sec("safe", "Private", "04", "Private by design", (
+    out += sec("phone-agent", "Agent", "04", "Zohara Agent from the phone", (
+        '        <h2>Ask your computer, <em>from your phone</em>. <span class="tag test">Alpha only</span></h2>\n        <p class="lead">The phone can talk to Zohara Agent running on your computer. A phone may do this only after you switch it on for that phone in Settings &gt; Zohara Link.</p>',
+        '<div class="grid g3">' +
+        card("The same chats", "Chats made on the computer show on the phone, and you can edit a message and try again.", "A") +
+        card("Models and profiles", "Choose the provider, the profile and how hard it should think.", "B") +
+        card("Memory and tasks", "Its memory, projects and scheduled tasks are reachable from the phone.", "C") +
+        '</div>'))
+    out += sec("safe", "Private", "05", "Private by design", (
         '        <h2>Nothing leaves <em>your network</em>.</h2>',
         '<div class="grid g3">' +
         card("A PIN you type once", "Pairing is closed until you press Pair a phone. The PIN is shown on the computer and typed on the phone; it never travels over the network.", "A") +
@@ -477,10 +500,71 @@ def link():
     write("link.html", out)
 
 
+# ═══════════════════════════════════════════════════ AGENT PAGE ═════════════════════════════════════════════════════
+def agent():
+    out = head("Zohara Agent: an AI assistant that asks first", "Zohara Agent is the AI assistant of Zohara OS: pick a cloud or local model and let it work on your computer under your permissions. Available in alpha.", "agent.html")
+    out += crumb("06", "Agent") + '  <main id="main">\n'
+    out += """  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
+      <span class="hud rv"><i>01</i>Zohara Agent <span class="tag test">Available in alpha</span></span>
+      <h1 class="rv">An assistant that <em>asks first</em>.</h1>
+      <p class="lead rv">The AI assistant made for Zohara OS. It chats with the model you choose and can look at and control your computer through a set of tools, under your permission settings. Written in Rust with GTK4 and libadwaita.</p>
+      <p class="note rv"><b>Alpha only.</b> It is in the alpha update channel, not in stable and not on the 1.1 ISO. Expect things to change and to break.</p>
+    </div></section>
+"""
+    out += sec("models", "Models", "01", "Models", (
+        '        <h2>You choose <em>who answers</em>.</h2>\n        <p class="lead">What you write goes to the provider you pick. With a local model it stays on your computer.</p>',
+        '<div class="grid g3">' +
+        card("Cloud models", "Anthropic, OpenAI and Google Gemini, with your own API key. Keys are kept in the system keyring.", "A") +
+        card("Compatible hosts", "OpenRouter, DeepSeek, Groq, Mistral and other services that speak the same language, with editable addresses.", "B") +
+        card("Local models", "Ollama, LM Studio, llama.cpp, vLLM, SGLang or your own address. No key needed.", "C") +
+        '</div>'))
+    out += sec("permissions", "Permissions", "02", "Permissions", (
+        '        <h2>What it may do is <em>your decision</em>.</h2>',
+        '<div class="split">' + ticks([
+            "<b>Auto.</b> Reading and plain look-around commands run; changes and other commands ask first.",
+            "<b>Manual.</b> Reading runs; every change and every command asks first.",
+            "<b>Bypass.</b> Nothing asks. Use it only if you accept that.",
+            "<b>A log.</b> Every tool call is written to a file on your computer."]) +
+        '<div class="note rv"><b>No app, no approval.</b> If the app is not running, anything that needs your approval is refused.</div></div>'))
+    out += sec("tools", "Tools", "03", "Tools", (
+        '        <h2>Real work, <em>on your computer</em>.</h2>',
+        '<div class="grid g3">' +
+        card("Files and commands", "Files, a shell, screenshots, running programs, snapshots, and Android through Waydroid.", "01") +
+        card("From other tools", "Other programs that speak MCP can use the same tools, under the same permission mode.", "02") +
+        card("Wherever you are", "A quick popup, the <code>zo</code> terminal client, your phone through Zohara Link, and an Android app that is in development.", "03") +
+        '</div>'))
+    out += "  </main>\n" + FOOT
+    write("agent.html", out)
+
+
+# ══════════════════════════════════════════════════ DESKTOP PAGE ════════════════════════════════════════════════════
+def desktop():
+    out = head("Zohara Desktop: our own desktop, in development", "Zohara Desktop is our own window system, bar, start menu and lock screen in Rust. Experimental, not in any release yet. Open source under the AGPL.", "desktop.html", "assets/img/zohara-desktop.webp")
+    out += crumb("07", "Desktop") + '  <main id="main">\n'
+    out += """  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
+      <span class="hud rv"><i>01</i>Zohara Desktop <span class="tag test">Experimental</span></span>
+      <h1 class="rv">A desktop of <em>our own</em>.</h1>
+      <p class="lead rv">A Wayland compositor, a shell with bars and a start menu, and a lock screen, all written in Rust.</p>
+      <p class="note rv"><b>Not in any release.</b> It has been tried in virtual machines only, not on real graphics hardware, and its lock screen has had no independent security review. Zohara OS runs KDE Plasma.</p>
+      """ + frame("assets/img/zohara-desktop.webp", "Zohara Desktop with two windows and its taskbar", "From a test virtual machine.", "zohara desktop", 1280, 800) + "\n    </div></section>\n"
+    out += sec("sizes", "Sizes", "01", "Your sizes", (
+        '        <h2>Every part, <em>on its own</em>.</h2>\n        <p class="lead">Set in a preset file today; a screen with sliders is not built yet. Changes apply while everything runs, and the wallpaper keeps its size.</p>',
+        '<div class="grid g3">' +
+        card("Bars and menu", "Thickness, icons, text, spacing and corners of each bar, and the size of the start menu.", "A") +
+        card("Window frames", "Title bar, border and window buttons, for programs that leave their frame to the desktop.", "B") +
+        card("Pointer", "Its own size.", "C") +
+        '</div>'))
+    out += sec("open", "Open", "02", "Open source", (
+        '        <h2>Share what you <em>improve</em>.</h2>\n        <p class="lead">Zohara Desktop is under the GNU Affero General Public License, version 3 or later: if you give a changed version to others, or let others use it over a network, you offer its source under the same licence.</p>',
+        '<div class="cta rv" style="margin-top:34px"><a class="btn ghost" href="https://github.com/Zohaib8090/zohara-desktop">Source on GitHub &rarr;</a></div>'))
+    out += "  </main>\n" + FOOT
+    write("desktop.html", out)
+
+
 # ══════════════════════════════════════════════════ WELCOME PAGE ════════════════════════════════════════════════════
 def welcome():
     out = head("Zohara Welcome and installer", "The Zohara Welcome app and installer: install, try, or move your files from an old Linux install, with checks at every step.", "welcome.html")
-    out += crumb("06", "Welcome") + '  <main id="main">\n'
+    out += crumb("08", "Welcome") + '  <main id="main">\n'
     out += """  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
       <span class="hud rv"><i>01</i>Zohara Welcome</span>
       <h1 class="rv">Install it, try it, or <em>move in</em>.</h1>
@@ -514,4 +598,4 @@ def welcome():
 
 
 if __name__ == "__main__":
-    home(); settings(); store(); games(); link(); welcome()
+    home(); settings(); store(); games(); link(); agent(); desktop(); welcome()

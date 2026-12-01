@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zohara Agent: an AI assistant that asks first</title>
+  <meta name="description" content="Zohara Agent is the AI assistant of Zohara OS: pick a cloud or local model and let it work on your computer under your permissions. Available in alpha.">
+  <meta name="theme-color" content="#080B10">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="Zohara Agent: an AI assistant that asks first">
+  <meta property="og:description" content="Zohara Agent is the AI assistant of Zohara OS: pick a cloud or local model and let it work on your computer under your permissions. Available in alpha.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zohara OS">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://zohara-website.onrender.com/agent.html">
+  <meta property="og:url" content="https://zohara-website.onrender.com/agent.html">
+  <meta property="og:image" content="https://zohara-website.onrender.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zohara OS: a Linux that feels like home, with its desktop, taskbar and Start menu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zohara Agent: an AI assistant that asks first">
+  <meta name="twitter:description" content="Zohara Agent is the AI assistant of Zohara OS: pick a cloud or local model and let it work on your computer under your permissions. Available in alpha.">
+  <meta name="twitter:image" content="https://zohara-website.onrender.com/assets/og-image.jpg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <link rel="stylesheet" href="style.css?v=20261201c">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./" aria-label="Zohara OS, home"><img src="assets/logo.svg" alt="" width="30" height="30">Zohara OS<sup class="tm">&trade;</sup></a>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="settings.html">Settings</a>
+        <a href="store.html">Store</a>
+        <a href="games.html">Games</a>
+        <a href="link.html">Link</a>
+        <a href="agent.html" aria-current="page">Agent</a>
+        <a href="desktop.html">Desktop</a>
+        <a href="welcome.html">Welcome</a>
+        <a href="./#download" class="dl">Download</a>
+        <button class="icon-btn" id="theme" aria-label="Switch between dark and light" title="Dark / light">&#9681;</button>
+      </nav>
+    </div>
+  </header>
+  <div class="crumb"><div class="wrap"><span>06</span><span>/</span><b>Agent</b></div></div>
+  <main id="main">
+  <section class="hero" id="overview" data-rail="Overview"><div class="wrap">
+      <span class="hud rv"><i>01</i>Zohara Agent <span class="tag test">Available in alpha</span></span>
+      <h1 class="rv">An assistant that <em>asks first</em>.</h1>
+      <p class="lead rv">The AI assistant made for Zohara OS. It chats with the model you choose and can look at and control your computer through a set of tools, under your permission settings. Written in Rust with GTK4 and libadwaita.</p>
+      <p class="note rv"><b>Alpha only.</b> It is in the alpha update channel, not in stable and not on the 1.1 ISO. Expect things to change and to break.</p>
+    </div></section>
+  <section id="models" data-rail="Models">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="hud"><i>02</i>Models</span>
+        <h2>You choose <em>who answers</em>.</h2>
+        <p class="lead">What you write goes to the provider you pick. With a local model it stays on your computer.</p>
+      </div>
+<div class="grid g3"><div class="card rv"><span class="n">A</span><h3>Cloud models</h3><p>Anthropic, OpenAI and Google Gemini, with your own API key. Keys are kept in the system keyring.</p></div><div class="card rv"><span class="n">B</span><h3>Compatible hosts</h3><p>OpenRouter, DeepSeek, Groq, Mistral and other services that speak the same language, with editable addresses.</p></div><div class="card rv"><span class="n">C</span><h3>Local models</h3><p>Ollama, LM Studio, llama.cpp, vLLM, SGLang or your own address. No key needed.</p></div></div>
+    </div>
+  </section>
+  <section id="permissions" data-rail="Permissions">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="hud"><i>03</i>Permissions</span>
+        <h2>What it may do is <em>your decision</em>.</h2>
+      </div>
+<div class="split"><ul class="ticks rv"><li><b>Auto.</b> Reading and plain look-around commands run; changes and other commands ask first.</li><li><b>Manual.</b> Reading runs; every change and every command asks first.</li><li><b>Bypass.</b> Nothing asks. Use it only if you accept that.</li><li><b>A log.</b> Every tool call is written to a file on your computer.</li></ul><div class="note rv"><b>No app, no approval.</b> If the app is not running, anything that needs your approval is refused.</div></div>
+    </div>
+  </section>
+  <section id="tools" data-rail="Tools">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="hud"><i>04</i>Tools</span>
+        <h2>Real work, <em>on your computer</em>.</h2>
+      </div>
+<div class="grid g3"><div class="card rv"><span class="n">01</span><h3>Files and commands</h3><p>Files, a shell, screenshots, running programs, snapshots, and Android through Waydroid.</p></div><div class="card rv"><span class="n">02</span><h3>From other tools</h3><p>Other programs that speak MCP can use the same tools, under the same permission mode.</p></div><div class="card rv"><span class="n">03</span><h3>Wherever you are</h3><p>A quick popup, the <code>zo</code> terminal client, your phone through Zohara Link, and an Android app that is in development.</p></div></div>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
+          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project: Zohara Desktop is AGPL-3.0-or-later, the other Zohara programs use GPL-3.0-or-later and/or MIT-style licences, and this website is MIT. Third-party software keeps its own licences.</p>
+        </div>
+        <div>
+          <p class="fh" role="heading" aria-level="2">Pages</p>
+          <ul>
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="link.html">Zohara Link</a></li>
+            <li><a href="agent.html">Zohara Agent</a></li>
+            <li><a href="desktop.html">Zohara Desktop</a></li>
+            <li><a href="welcome.html">Welcome and installer</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="fh" role="heading" aria-level="2">Source</p>
+          <ul>
+            <li><a href="https://github.com/Zohaib8090/zohara">zohara</a>: the ISO, Store, Welcome, voice typing</li>
+            <li><a href="https://github.com/Zohaib8090/zohara-settings">zohara-settings</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-packages">zohara-packages</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-pipeline">zohara-pipeline</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-link">zohara-link</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-agent">zohara-agent</a></li>
+            <li><a href="https://github.com/Zohaib8090/zohara-desktop">zohara-desktop</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">Zohara&trade;, Zohara OS&trade; and the Zohara logo are trademarks of Zohaib Baig. Windows is a trademark of Microsoft. Zohara OS is an independent project and is not affiliated with or endorsed by Microsoft, Brave Software, Valve, or Arch Linux.</p>
+    </div>
+  </footer>
+  <script src="site.js?v=20261201c"></script>
+</body>
+</html>
