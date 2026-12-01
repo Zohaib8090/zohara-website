@@ -1,5 +1,6 @@
 /* Zohara OS website: the scroll rail, appear-on-scroll, the theme switch and the phone menu.
-   The page is complete without this file (everything is plain HTML); this only adds motion. No libraries, no network. */
+   The page is complete without this file (everything is plain HTML). No libraries. The only network use is one empty
+   request to Zohara's own click counter when the ISO download link is pressed. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -30,6 +31,16 @@
     });
     nav.addEventListener("click", function (e) { if (e.target.tagName === "A") nav.classList.remove("open"); });
   }
+
+  // ── download counter ──
+  // An empty POST, no cookie or data. The link itself goes straight to the storage, so the download never depends on it.
+  function countDownload(e) {
+    var a = e.target.closest && e.target.closest('a[href$=".iso"]');
+    if (!a || (e.type === "auxclick" && e.button !== 1) || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon("https://publicasiaserver.duckdns.org/hit"); } catch (err) {}
+  }
+  document.addEventListener("click", countDownload);
+  document.addEventListener("auxclick", countDownload);
 
   // ── appear on scroll ──
   var items = document.querySelectorAll(".rv");

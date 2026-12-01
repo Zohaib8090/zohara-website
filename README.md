@@ -1,12 +1,14 @@
 # Zohara OS website
 
 A static site: plain HTML and CSS plus one small script for the scroll rail, the theme switch and the phone menu. No build step
-to deploy, no libraries, no external fonts or trackers. The pages work with JavaScript turned off.
+to deploy, no libraries, no external fonts or third-party trackers. Presses of the Download link
+are counted by Zohara's own counter (time only, no cookies or IP addresses; `zohara-updates-system/download-counter`;
+numbers: https://publicasiaserver.duckdns.org/stats). The pages work with JavaScript turned off.
 
     index.html      the home page (one long page with a scroll rail)
     settings.html, store.html, games.html, link.html, welcome.html   one page per app
     style.css       styles (a dark "blueprint" look; colours come from the logo: #0B0E14, #E8ECF1, #5FD4D4; light theme included)
-    site.js         the rail on the right edge, appear-on-scroll, dark/light switch, phone menu (no libraries, no network)
+    site.js         the rail on the right edge, appear-on-scroll, dark/light switch, phone menu, download count (no libraries)
     tools/make_pages.py   writes the six HTML pages from the text in it, so header, footer and rail match everywhere.
                     Edit the text there, run `python3 tools/make_pages.py`, commit the generated pages. Bump V in it when
                     style.css or site.js change (the pages link them with ?v=V so browsers fetch the new files).
