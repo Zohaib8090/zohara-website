@@ -84,7 +84,7 @@ FOOT = """  <footer class="site-footer">
       <div class="cols">
         <div>
           <p class="fh" role="heading" aria-level="2">Zohara OS<sup class="tm">&trade;</sup></p>
-          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). Open source, with a licence per project (GPL-3.0-or-later, MIT-style or AGPL-3.0-or-later): each repository says which. This website is MIT. Third-party software keeps its own licences.</p>
+          <p>Created and maintained by <strong>Zohaib Baig</strong> (<a href="https://github.com/Zohaib8090">@Zohaib8090</a>). The source is public, with a licence per project (GPL-3.0-or-later or the MIT No-AI License): each repository says which. This website is under the MIT No-AI License. Third-party software keeps its own licences.</p>
         </div>
         <div>
           <p class="fh" role="heading" aria-level="2">Pages</p>
@@ -189,7 +189,7 @@ def home():
       <h1 class="rv">A Linux that feels like <em>home</em>.</h1>
       <p class="lead rv">Zohara OS gives you a desktop you already know how to use: a familiar taskbar and Start menu, a Settings app laid out like Windows 11, a software store, and voice typing that runs entirely on your own computer.</p>
       <div class="cta rv"><a class="btn" href="#download">Get Zohara OS</a><a class="btn ghost" href="#desktop">Look around</a></div>
-      <div class="chips rv"><span class="tag">1.1 &middot; build 2026.10.10</span><span class="tag">Free and open source</span><span class="tag">x86_64 PCs</span><span class="tag test">Still being finished</span></div>
+      <div class="chips rv"><span class="tag">1.1 &middot; build 2026.10.10</span><span class="tag">Free, source on GitHub</span><span class="tag">x86_64 PCs</span><span class="tag test">Still being finished</span></div>
       """ + frame("assets/img/desktop.webp", "The Zohara OS desktop with a taskbar, Start button and open windows", "A real capture from a laptop running Zohara OS 1.1.", "desktop", 1280, 800) + """
     </div>
   </section>

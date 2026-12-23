@@ -46,9 +46,14 @@ Pages > branch `main`, folder `/`). Nothing on the page depends on the host: all
 
 ## License
 
-The site's code and text are under the MIT License (see `LICENSE`). Third-party names, logos and software that
-appear in the screenshots (Firefox, Steam, GIMP, Brave, KDE and others) belong to their owners and are not covered
-by it.
+Copyright (c) 2026 Zohaib Baig. Released under the [MIT No-AI License](LICENSE): the MIT terms plus one restriction.
+You may use, copy, change and share the site's code and text, but you may not train AI models on them or feed them to AI tools.
+Because of that restriction it is not the standard MIT License and not open source by the usual definition.
+
+Versions released before this change stay under their earlier license (MIT).
+
+Third-party names, logos and software that appear in the screenshots (Firefox, Steam, GIMP, Brave, KDE and others) belong
+to their owners and are not covered by it.
 
 ## Publishing a new ISO (what changes on the page)
 
