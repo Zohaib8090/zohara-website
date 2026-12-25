@@ -21,14 +21,12 @@ Preview locally: `python3 -m http.server 8080` in this folder, then open http://
 
 ## Hosting
 
-The main address is **https://zohara-website.onrender.com/** (Render, static site). Settings used: repository
-`zohara-website`, branch `main`, Root Directory empty, Build Command empty, Publish Directory `./`. Every push to
-`main` redeploys. `index.html` has a `canonical` link and `og:` URLs pointing at that address; change them if the
-address changes (for example when a custom domain is added in Render's settings).
+The main address is **https://zohara.zohaibbaig.com/**, served by GitHub Pages (Settings > Pages > branch `main`, folder `/`, custom
+domain `zohara.zohaibbaig.com`; the `CNAME` file holds the same name). At Porkbun, the DNS record is a CNAME from `zohara` to
+`zohaib8090.github.io`. Every push to `main` redeploys. The canonical links, `og:` URLs, `robots.txt` and `sitemap.xml` point at that address.
 
-The same repository is also published on GitHub Pages at https://zohaib8090.github.io/zohara-website/ (Settings >
-Pages > branch `main`, folder `/`). Nothing on the page depends on the host: all links are relative and
-`404.html` is self-contained. Switch Pages off if a second copy is not wanted.
+The old address, https://zohara-website.onrender.com/ (Render, static site, same branch), still works. Its pages name the new address as
+canonical, so search engines move over. Nothing on the page depends on the host: all links are relative and `404.html` is self-contained.
 
 ## Keeping it true
 
@@ -76,9 +74,8 @@ no broken pictures, no dead anchors, no console errors.
 
 ## Search Console
 
-- **Property type:** URL-prefix, `https://zohara-website.onrender.com/`. If the site later gets its own domain (the `CNAME` file), add a
-  Domain property for it (DNS TXT verification) and update `SITE` in `tools/check_site.py`, the canonical and Open Graph URLs,
-  `robots.txt` and `sitemap.xml`.
+- **Property type:** Domain property `zohaibbaig.com` (verified by a DNS TXT record), which covers every subdomain. The older URL-prefix
+  property for the onrender.com address stays, to watch the move.
 - **Verification already exists** through the file `google0dfec91cc0809278.html` in the site root. Do not delete or edit it, or the property
   loses verification.
 - **Submit the sitemap:** Search Console, Sitemaps, enter `sitemap.xml`, Submit. `robots.txt` also points to it.

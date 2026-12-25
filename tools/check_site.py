@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse, urldefrag
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://zohara-website.onrender.com"
+SITE = "https://zohara.zohaibbaig.com"
 bad = []
 
 
@@ -45,7 +45,7 @@ for p in pages:
         if u.scheme in ("mailto", "tel", "javascript") or r.startswith("data:"): continue
         if u.scheme == "http": bad.append(f"{n}: insecure link {r}")
         if u.scheme == "https":
-            if u.netloc != "zohara-website.onrender.com": continue
+            if u.netloc != "zohara.zohaibbaig.com": continue
             path = u.path.lstrip("/") or "index.html"
         else:
             path = u.path or n
